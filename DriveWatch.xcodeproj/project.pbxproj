@@ -8,6 +8,9 @@
 
 /* Begin PBXBuildFile section */
 		8F798C2B2FC21955004F6F82 /* codemagic.yaml in Resources */ = {isa = PBXBuildFile; fileRef = 8F798C2A2FC21955004F6F82 /* codemagic.yaml */; };
+		8F7992522FCA1AEE004F6F82 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 8F7992512FCA1AEE004F6F82 /* Lottie */; };
+		8F7992552FCA1BFB004F6F82 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 8F7992542FCA1BFB004F6F82 /* FirebaseMessaging */; };
+		8F7992582FCA1CC2004F6F82 /* AppsFlyerLib in Frameworks */ = {isa = PBXBuildFile; productRef = 8F7992572FCA1CC2004F6F82 /* AppsFlyerLib */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -41,6 +44,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8F7992552FCA1BFB004F6F82 /* FirebaseMessaging in Frameworks */,
+				8F7992522FCA1AEE004F6F82 /* Lottie in Frameworks */,
+				8F7992582FCA1CC2004F6F82 /* AppsFlyerLib in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -84,6 +90,9 @@
 			);
 			name = DriveWatch;
 			packageProductDependencies = (
+				8F7992512FCA1AEE004F6F82 /* Lottie */,
+				8F7992542FCA1BFB004F6F82 /* FirebaseMessaging */,
+				8F7992572FCA1CC2004F6F82 /* AppsFlyerLib */,
 			);
 			productName = DriveWatch;
 			productReference = 8F6A60E32FB87E39000CE08A /* DriveWatch.app */;
@@ -113,6 +122,11 @@
 			);
 			mainGroup = 8F6A60DA2FB87E39000CE08A;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				8F7992502FCA1AEE004F6F82 /* XCRemoteSwiftPackageReference "lottie-ios" */,
+				8F7992532FCA1BFB004F6F82 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				8F7992562FCA1CC2004F6F82 /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 8F6A60E42FB87E39000CE08A /* Products */;
 			projectDirPath = "";
@@ -270,8 +284,9 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = DriveWatch/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Drive Watch";
+				INFOPLIST_KEY_CFBundleDisplayName = "Drive Watch Master";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Allow to use your camera in application.";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Drive Watch Master uses tracking data to improve app performance, enhance the user experience, analyze feature usage, and support ongoing updates and optimization. This information also helps maintain app reliability, stability, and security.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -286,7 +301,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.3;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.watchdrivers.DriveWatch;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -311,8 +326,9 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = DriveWatch/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Drive Watch";
+				INFOPLIST_KEY_CFBundleDisplayName = "Drive Watch Master";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Allow to use your camera in application.";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Drive Watch Master uses tracking data to improve app performance, enhance the user experience, analyze feature usage, and support ongoing updates and optimization. This information also helps maintain app reliability, stability, and security.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -327,7 +343,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.3;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.watchdrivers.DriveWatch;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -363,6 +379,51 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		8F7992502FCA1AEE004F6F82 /* XCRemoteSwiftPackageReference "lottie-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/airbnb/lottie-ios.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.6.0;
+			};
+		};
+		8F7992532FCA1BFB004F6F82 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.14.0;
+			};
+		};
+		8F7992562FCA1CC2004F6F82 /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/AppsFlyerSDK/AppsFlyerFramework";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 6.18.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8F7992512FCA1AEE004F6F82 /* Lottie */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F7992502FCA1AEE004F6F82 /* XCRemoteSwiftPackageReference "lottie-ios" */;
+			productName = Lottie;
+		};
+		8F7992542FCA1BFB004F6F82 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F7992532FCA1BFB004F6F82 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+		8F7992572FCA1CC2004F6F82 /* AppsFlyerLib */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F7992562FCA1CC2004F6F82 /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */;
+			productName = AppsFlyerLib;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 8F6A60DB2FB87E39000CE08A /* Project object */;
 }

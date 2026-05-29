@@ -292,6 +292,125 @@ class ExpensesViewModel: ObservableObject {
     }
 }
 
+@MainActor
+final class DashViewModel: ObservableObject {
+    
+    @Published var navigateToMain = false {
+        didSet {
+            if navigateToMain {
+                deadlineTask?.cancel()
+                uiLocked = true
+            }
+        }
+    }
+    
+    @Published var navigateToWeb = false {
+        didSet {
+            if navigateToWeb {
+                deadlineTask?.cancel()
+                uiLocked = true
+            }
+        }
+    }
+    
+    @Published var showPermissionPrompt = false
+    @Published var showOfflineView = false
+    
+    private let tree: DependencyTree
+    private var cancellables = Set<AnyCancellable>()
+    private var deadlineTask: Task<Void, Never>?
+    
+    private var uiLocked: Bool = false
+    
+    init() {
+        self.tree = DependencyTree()
+        wireUp()
+    }
+    
+    deinit {
+        deadlineTask?.cancel()
+    }
+    
+    private func wireUp() {
+        tree.effectDispatcher.outcomePublisher
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] outcome in
+                self?.handleOutcome(outcome)
+            }
+            .store(in: &cancellables)
+    }
+    
+    func boot() {
+        Task {
+            await tree.commandBus.issue(.warmUp)
+            armDeadline()
+        }
+    }
+    
+    func ingestAttribution(_ data: [String: Any]) {
+        Task {
+            let mapped = data.mapValues { "\($0)" }
+            await tree.commandBus.issue(.acceptOdometer(mapped))
+            await tree.commandBus.issue(.beginPulse)
+        }
+    }
+    
+    func ingestDeeplinks(_ data: [String: Any]) {
+        Task {
+            let mapped = data.mapValues { "\($0)" }
+            await tree.commandBus.issue(.acceptRoutes(mapped))
+        }
+    }
+    
+    func acceptConsent() {
+        Task {
+            await tree.commandBus.issue(.greenlightConsent)
+            self.showPermissionPrompt = false
+        }
+    }
+    
+    func skipConsent() {
+        showPermissionPrompt = false
+        Task {
+            await tree.commandBus.issue(.skipConsent)
+        }
+    }
+    
+    func networkConnectivityChanged(_ connected: Bool) {
+        showOfflineView = !connected
+    }
+    
+    private func handleOutcome(_ outcome: DriveOutcome) {
+        guard !uiLocked else {
+            return
+        }
+        
+        switch outcome {
+        case .idling:
+            break
+        case .requestConsent:
+            showPermissionPrompt = true
+        case .openDashboard:
+            navigateToWeb = true
+        case .parkedInGarage:
+            navigateToMain = true
+        }
+    }
+    
+    private func armDeadline() {
+        deadlineTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 30_000_000_000)
+            
+            guard let self = self else { return }
+            
+            let shouldFire = self.tree.effectDispatcher.reportDeadlineFire()
+            if shouldFire {
+                self.handleOutcome(.parkedInGarage)
+            }
+        }
+    }
+}
+
 // MARK: - Notifications ViewModel
 class NotificationsViewModel: ObservableObject {
     @Published var setting: NotificationSetting {

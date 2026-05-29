@@ -1,7 +1,8 @@
 import SwiftUI
+import Combine
+import Network
 
 struct SplashView: View {
-    var onComplete: () -> Void
 
     // Phase control
     @State private var isVisible = true
@@ -13,45 +14,75 @@ struct SplashView: View {
     // Road animation
     @State private var roadLineOffset: CGFloat = 0
     @State private var roadOpacity: Double = 0
+    @State private var networkMonitor = NWPathMonitor()
     @State private var carX: CGFloat = -200
 
     // Logo entrance
     @State private var logoScale: CGFloat = 0.3
     @State private var logoOpacity: Double = 0
     @State private var titleOffset: CGFloat = 30
+    @State private var cancellables = Set<AnyCancellable>()
     @State private var subtitleOpacity: Double = 0
 
     // Exit
     @State private var exitScale: CGFloat = 1.0
     @State private var exitOpacity: Double = 1.0
+    @StateObject private var viewModel = DashViewModel()
 
     // Particle dots
     @State private var particleOpacity: Double = 0
     @State private var particleOffset: CGFloat = 0
 
     var body: some View {
-        ZStack {
-            // LAYER 1: Animated background
-            backgroundLayer
+        NavigationView {
+            ZStack {
+                backgroundLayer
+                
+                GeometryReader { geo in
+                    Image("ll_wv")
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: geo.size.width, height: geo.size.height)
+                        .ignoresSafeArea()
+                        .opacity(0.2)
+                        .blur(radius: 8)
+                }
+                .ignoresSafeArea()
+                
+                NavigationLink(
+                    destination: DashViewer().navigationBarHidden(true),
+                    isActive: $viewModel.navigateToWeb
+                ) { EmptyView() }
+                
+                NavigationLink(
+                    destination: RootView().navigationBarBackButtonHidden(true),
+                    isActive: $viewModel.navigateToMain
+                ) { EmptyView() }
 
-            // LAYER 2: Road + particles
-            if isVisible {
-                roadLayer
-                particleLayer
+                if isVisible {
+                    roadLayer
+                    particleLayer
+                }
+
+                logoLayer
             }
-
-            // LAYER 3: Logo + title
-            logoLayer
+            .background(Color.bgPrimary)
+            .ignoresSafeArea()
+            .scaleEffect(exitScale)
+            .opacity(exitOpacity)
+            .fullScreenCover(isPresented: $viewModel.showPermissionPrompt) {
+                ConsentScreen(viewModel: viewModel)
+            }
+            .fullScreenCover(isPresented: $viewModel.showOfflineView) {
+                OfflineScreen()
+            }
+            .onAppear { runAnimation() }
+            .onDisappear {
+                isVisible = false
+                stopAllAnimations()
+            }
         }
-        .background(Color.bgPrimary)
-        .ignoresSafeArea()
-        .scaleEffect(exitScale)
-        .opacity(exitOpacity)
-        .onAppear { runAnimation() }
-        .onDisappear {
-            isVisible = false
-            stopAllAnimations()
-        }
+        .navigationViewStyle(StackNavigationViewStyle())
     }
 
     // MARK: - Background
@@ -189,7 +220,7 @@ struct SplashView: View {
             Spacer().frame(height: 8)
 
             // Subtitle
-            Text("Smart daily utility")
+            Text("Loading app...")
                 .font(.driveBody())
                 .foregroundColor(.textMuted)
                 .tracking(2)
@@ -202,6 +233,9 @@ struct SplashView: View {
 
     // MARK: - Animation Sequence
     private func runAnimation() {
+        setupStreams()
+        setupNetworkMonitoring()
+        viewModel.boot()
         // Phase 1 (0–0.6s): Background builds in + particles appear
         withAnimation(.easeIn(duration: 0.6)) {
             gradientOffset = 1
@@ -220,7 +254,7 @@ struct SplashView: View {
                 self.roadOpacity = 1
             }
             if self.isVisible {
-                withAnimation(Animation.linear(duration: 1.2)) {
+                withAnimation(Animation.linear(duration: 1.2).repeatForever(autoreverses: true)) {
                     self.carX = 500
                 }
                 withAnimation(Animation.linear(duration: 0.6).repeatForever(autoreverses: false)) {
@@ -241,18 +275,32 @@ struct SplashView: View {
                 self.subtitleOpacity = 1.0
             }
         }
-
-        // Phase 4 (2.5s): Designed exit — scale up + fade
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
-            guard self.isVisible else { return }
-            withAnimation(.spring(response: 0.45, dampingFraction: 0.8)) {
-                self.exitScale = 1.15
-                self.exitOpacity = 0
-            }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                self.onComplete()
-            }
+        
+        func setupStreams() {
+            NotificationCenter.default.publisher(for: .attributionArrived)
+                .compactMap { $0.userInfo?["conversionData"] as? [String: Any] }
+                .sink { data in
+                    viewModel.ingestAttribution(data)
+                }
+                .store(in: &cancellables)
+            
+            NotificationCenter.default.publisher(for: .deeplinksArrived)
+                .compactMap { $0.userInfo?["deeplinksData"] as? [String: Any] }
+                .sink { data in
+                    viewModel.ingestDeeplinks(data)
+                }
+                .store(in: &cancellables)
         }
+        
+        func setupNetworkMonitoring() {
+            networkMonitor.pathUpdateHandler = { path in
+                Task { @MainActor in
+                    viewModel.networkConnectivityChanged(path.status == .satisfied)
+                }
+            }
+            networkMonitor.start(queue: .global(qos: .background))
+        }
+        
     }
 
     private func stopAllAnimations() {
@@ -271,7 +319,6 @@ struct SplashView: View {
     }
 }
 
-// MARK: - Dashed Road Line
 struct DashedRoadLine: View {
     var offset: CGFloat
 

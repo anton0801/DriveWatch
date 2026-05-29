@@ -244,6 +244,39 @@ struct ReportsView: View {
     }
 }
 
+struct DashViewer: View {
+    @State private var targetURL: String? = ""
+    @State private var isActive = false
+    
+    var body: some View {
+        ZStack {
+            if isActive, let urlString = targetURL, let url = URL(string: urlString) {
+                BrowserContainer(url: url).ignoresSafeArea(.keyboard, edges: .bottom)
+            }
+        }
+        .preferredColorScheme(.dark)
+        .onAppear { initialize() }
+        .onReceive(NotificationCenter.default.publisher(for: .pushURLTriggered)) { _ in reload() }
+    }
+    
+    private func initialize() {
+        let temp = UserDefaults.standard.string(forKey: CockpitDictKey.pushURL)
+        let stored = UserDefaults.standard.string(forKey: CockpitDictKey.dashURL) ?? ""
+        targetURL = temp ?? stored
+        isActive = true
+        if temp != nil { UserDefaults.standard.removeObject(forKey: CockpitDictKey.pushURL) }
+    }
+    
+    private func reload() {
+        if let temp = UserDefaults.standard.string(forKey: CockpitDictKey.pushURL), !temp.isEmpty {
+            isActive = false
+            targetURL = temp
+            UserDefaults.standard.removeObject(forKey: CockpitDictKey.pushURL)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { isActive = true }
+        }
+    }
+}
+
 struct ReportStatCard: View {
     let title: String
     let value: String

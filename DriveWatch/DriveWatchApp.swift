@@ -2,39 +2,34 @@ import SwiftUI
 
 @main
 struct DriveWatchApp: App {
-    @StateObject private var appState = AppState()
     @StateObject private var routesVM = RoutesViewModel()
     @StateObject private var tripsVM = TripsViewModel()
     @StateObject private var alertsVM = AlertsViewModel()
     @StateObject private var expensesVM = ExpensesViewModel()
     @StateObject private var notificationsVM = NotificationsViewModel()
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
 
     var body: some Scene {
         WindowGroup {
-            RootView()
-                .environmentObject(appState)
+            SplashView()
                 .environmentObject(routesVM)
                 .environmentObject(tripsVM)
                 .environmentObject(alertsVM)
                 .environmentObject(expensesVM)
                 .environmentObject(notificationsVM)
-                .preferredColorScheme(appState.theme.colorScheme)
         }
     }
 }
 
 // MARK: - Root View (manages Splash → Onboarding → Main flow)
 struct RootView: View {
+    @StateObject private var appState = AppState()
     @AppStorage("hasCompletedOnboarding") var hasCompletedOnboarding: Bool = false
-    @State private var showSplash = true
     @State private var splashDone = false
 
     var body: some View {
         ZStack {
-            if showSplash {
-                SplashView { onSplashComplete() }
-                    .transition(.opacity)
-            } else if !hasCompletedOnboarding {
+            if !hasCompletedOnboarding {
                 OnboardingView()
                     .transition(.asymmetric(
                         insertion: .move(edge: .trailing),
@@ -48,13 +43,11 @@ struct RootView: View {
                     ))
             }
         }
-        .animation(.easeInOut(duration: 0.4), value: showSplash)
+        .environmentObject(appState)
         .animation(.easeInOut(duration: 0.4), value: hasCompletedOnboarding)
+        .preferredColorScheme(appState.theme.colorScheme)
     }
-
-    private func onSplashComplete() {
-        withAnimation { showSplash = false }
-    }
+    
 }
 
 // MARK: - Main Tab View

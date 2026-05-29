@@ -302,6 +302,31 @@ struct DashboardView: View {
     }
 }
 
+struct OfflineScreen: View {
+    
+    var body: some View {
+        GeometryReader { geometry in
+            ZStack {
+                Color.black.ignoresSafeArea()
+                
+                Image("ll_wv")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: geometry.size.width, height: geometry.size.height)
+                    .ignoresSafeArea()
+                    .opacity(0.9)
+                    .blur(radius: 2)
+                
+                Image("error_app")
+                    .resizable()
+                    .frame(width: 230, height: 200)
+            }
+        }
+        .ignoresSafeArea()
+    }
+    
+}
+
 // MARK: - Subcomponents
 struct StatChip: View {
     let label: String
