@@ -11,11 +11,38 @@
 		8F7992522FCA1AEE004F6F82 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 8F7992512FCA1AEE004F6F82 /* Lottie */; };
 		8F7992552FCA1BFB004F6F82 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 8F7992542FCA1BFB004F6F82 /* FirebaseMessaging */; };
 		8F7992582FCA1CC2004F6F82 /* AppsFlyerLib in Frameworks */ = {isa = PBXBuildFile; productRef = 8F7992572FCA1CC2004F6F82 /* AppsFlyerLib */; };
+		8FAFF2402FCAECC00001F526 /* NotificationsPushServ.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 8FAFF2392FCAECC00001F526 /* NotificationsPushServ.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8FAFF2482FCAECD30001F526 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 8FAFF2472FCAECD30001F526 /* FirebaseMessaging */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8FAFF23E2FCAECC00001F526 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8F6A60DB2FB87E39000CE08A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8FAFF2382FCAECC00001F526;
+			remoteInfo = NotificationsPushServ;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		8FAFF2452FCAECC00001F526 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				8FAFF2402FCAECC00001F526 /* NotificationsPushServ.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		8F6A60E32FB87E39000CE08A /* DriveWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DriveWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8F798C2A2FC21955004F6F82 /* codemagic.yaml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = codemagic.yaml; sourceTree = "<group>"; };
+		8FAFF2392FCAECC00001F526 /* NotificationsPushServ.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NotificationsPushServ.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -26,6 +53,13 @@
 			);
 			target = 8F6A60E22FB87E39000CE08A /* DriveWatch */;
 		};
+		8FAFF2442FCAECC00001F526 /* Exceptions for "NotificationsPushServ" folder in "NotificationsPushServ" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 8FAFF2382FCAECC00001F526 /* NotificationsPushServ */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -35,6 +69,14 @@
 				8F6A60F32FB87E50000CE08A /* Exceptions for "DriveWatch" folder in "DriveWatch" target */,
 			);
 			path = DriveWatch;
+			sourceTree = "<group>";
+		};
+		8FAFF23A2FCAECC00001F526 /* NotificationsPushServ */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				8FAFF2442FCAECC00001F526 /* Exceptions for "NotificationsPushServ" folder in "NotificationsPushServ" target */,
+			);
+			path = NotificationsPushServ;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -50,6 +92,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		8FAFF2362FCAECC00001F526 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8FAFF2482FCAECD30001F526 /* FirebaseMessaging in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -58,6 +108,8 @@
 			children = (
 				8F798C2A2FC21955004F6F82 /* codemagic.yaml */,
 				8F6A60E52FB87E39000CE08A /* DriveWatch */,
+				8FAFF23A2FCAECC00001F526 /* NotificationsPushServ */,
+				8FAFF2462FCAECD30001F526 /* Frameworks */,
 				8F6A60E42FB87E39000CE08A /* Products */,
 			);
 			sourceTree = "<group>";
@@ -66,8 +118,16 @@
 			isa = PBXGroup;
 			children = (
 				8F6A60E32FB87E39000CE08A /* DriveWatch.app */,
+				8FAFF2392FCAECC00001F526 /* NotificationsPushServ.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		8FAFF2462FCAECD30001F526 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -80,10 +140,12 @@
 				8F6A60DF2FB87E39000CE08A /* Sources */,
 				8F6A60E02FB87E39000CE08A /* Frameworks */,
 				8F6A60E12FB87E39000CE08A /* Resources */,
+				8FAFF2452FCAECC00001F526 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				8FAFF23F2FCAECC00001F526 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				8F6A60E52FB87E39000CE08A /* DriveWatch */,
@@ -98,6 +160,29 @@
 			productReference = 8F6A60E32FB87E39000CE08A /* DriveWatch.app */;
 			productType = "com.apple.product-type.application";
 		};
+		8FAFF2382FCAECC00001F526 /* NotificationsPushServ */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8FAFF2412FCAECC00001F526 /* Build configuration list for PBXNativeTarget "NotificationsPushServ" */;
+			buildPhases = (
+				8FAFF2352FCAECC00001F526 /* Sources */,
+				8FAFF2362FCAECC00001F526 /* Frameworks */,
+				8FAFF2372FCAECC00001F526 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				8FAFF23A2FCAECC00001F526 /* NotificationsPushServ */,
+			);
+			name = NotificationsPushServ;
+			packageProductDependencies = (
+				8FAFF2472FCAECD30001F526 /* FirebaseMessaging */,
+			);
+			productName = NotificationsPushServ;
+			productReference = 8FAFF2392FCAECC00001F526 /* NotificationsPushServ.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -109,6 +194,9 @@
 				LastUpgradeCheck = 1640;
 				TargetAttributes = {
 					8F6A60E22FB87E39000CE08A = {
+						CreatedOnToolsVersion = 16.4;
+					};
+					8FAFF2382FCAECC00001F526 = {
 						CreatedOnToolsVersion = 16.4;
 					};
 				};
@@ -133,6 +221,7 @@
 			projectRoot = "";
 			targets = (
 				8F6A60E22FB87E39000CE08A /* DriveWatch */,
+				8FAFF2382FCAECC00001F526 /* NotificationsPushServ */,
 			);
 		};
 /* End PBXProject section */
@@ -146,6 +235,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		8FAFF2372FCAECC00001F526 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -156,7 +252,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		8FAFF2352FCAECC00001F526 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		8FAFF23F2FCAECC00001F526 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8FAFF2382FCAECC00001F526 /* NotificationsPushServ */;
+			targetProxy = 8FAFF23E2FCAECC00001F526 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		8F6A60ED2FB87E3B000CE08A /* Debug */ = {
@@ -357,6 +468,67 @@
 			};
 			name = Release;
 		};
+		8FAFF2422FCAECC00001F526 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NotificationsPushServ/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = NotificationsPushServ;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.watchdrivers.DriveWatch.NotificationsPushServ;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8FAFF2432FCAECC00001F526 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NotificationsPushServ/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = NotificationsPushServ;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.watchdrivers.DriveWatch.NotificationsPushServ;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -374,6 +546,15 @@
 			buildConfigurations = (
 				8F6A60F02FB87E3B000CE08A /* Debug */,
 				8F6A60F12FB87E3B000CE08A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8FAFF2412FCAECC00001F526 /* Build configuration list for PBXNativeTarget "NotificationsPushServ" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8FAFF2422FCAECC00001F526 /* Debug */,
+				8FAFF2432FCAECC00001F526 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -422,6 +603,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 8F7992562FCA1CC2004F6F82 /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */;
 			productName = AppsFlyerLib;
+		};
+		8FAFF2472FCAECD30001F526 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F7992532FCA1BFB004F6F82 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
